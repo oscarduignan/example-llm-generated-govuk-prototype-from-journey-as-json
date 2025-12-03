@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Get help with a technical problem" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Get help with a technical problem
+    </h1>
+
+    <p class="govuk-body">Only use this form to report technical problems.</p>
+
+    <p class="govuk-body">Do not include any personal or financial information. For example, your National Insurance or credit card numbers.</p>
+
+    <form method="post" action="/report-technical-problem">
+
+      {{ govukInput({
+        label: {
+          text: "Full name"
+        },
+        id: "full-name",
+        name: "fullName"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Email address"
+        },
+        id: "email",
+        name: "email",
+        type: "email"
+      }) }}
+
+      {{ govukCharacterCount({
+        name: "what-were-you-doing",
+        id: "what-were-you-doing",
+        maxlength: 1000,
+        label: {
+          text: "What were you doing?"
+        }
+      }) }}
+
+      {{ govukCharacterCount({
+        name: "what-help-needed",
+        id: "what-help-needed",
+        maxlength: 1000,
+        label: {
+          text: "What do you need help with?"
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Send"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
